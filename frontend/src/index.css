@@ -15,21 +15,21 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: #FAFAFA;
-  color: #0F172A;
+  color: #0B0E14;
   font-family: inherit;
   font-feature-settings: 'cv02' 1, 'cv03' 1, 'cv04' 1, 'cv11' 1;
   -webkit-font-smoothing: antialiased;
 }
 
 .dark body {
-  background-color: #090D16;
-  color: #F8FAFC;
+  background-color: #0B0E14;
+  color: #F5F7FA;
 }
 
-/* Ultra-minimal scrollbars */
+/* Minimalist modern scrollbar */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -37,12 +37,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(146, 155, 172, 0.2);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(146, 155, 172, 0.4);
 }
 
 .print-area {
@@ -58,37 +58,38 @@ body {
   }
 }
 
-/* Minimalist Table */
+/* Modern SaaS Table */
 .table-wrap {
-  @apply overflow-x-auto rounded-xl border border-slate-200/70 bg-white dark:border-slate-800/70 dark:bg-[#0F1626];
+  @apply overflow-x-auto rounded-xl border border-slate-200/80 bg-white dark:border-[#252D3A] dark:bg-[#171D28];
 }
 
 table thead th {
-  @apply px-3.5 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 border-b border-slate-200/60 bg-[#FAFAFA] dark:border-slate-800/60 dark:bg-[#0B101D];
+  @apply px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#929BAC] border-b border-slate-200/80 bg-slate-50/60 dark:border-[#252D3A] dark:bg-[#10141D];
 }
 
 table tbody tr {
-  @apply transition-colors duration-100 hover:bg-slate-50/70 dark:hover:bg-slate-800/30 border-b border-slate-100/80 dark:border-slate-800/50 last:border-b-0;
+  @apply transition-colors duration-150 hover:bg-slate-50/80 dark:hover:bg-[#252D3A]/40 border-b border-slate-100 dark:border-[#252D3A]/60 last:border-b-0;
 }
 
-/* Minimalist Inputs */
+/* Modern SaaS Form Controls */
 input:not([type='checkbox']):not([type='radio']),
 select,
 textarea {
-  @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 transition-all duration-150 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400/30 dark:border-slate-800 dark:bg-[#0B101D] dark:text-slate-100 dark:focus:border-slate-600 dark:focus:ring-slate-600/30;
+  @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 transition-all duration-150 placeholder:text-slate-400 focus:border-[#FF7134] focus:outline-none focus:ring-2 focus:ring-[#FF7134]/20 dark:border-[#252D3A] dark:bg-[#10141D] dark:text-[#F5F7FA] dark:placeholder:text-[#929BAC]/60 dark:focus:border-[#FF7134] dark:focus:ring-[#FF7134]/20;
 }
 
 input:not([type='checkbox']):not([type='radio']):hover,
 select:hover,
 textarea:hover {
-  @apply border-slate-300 dark:border-slate-700;
+  @apply border-slate-300 dark:border-[#252D3A]/90;
 }
 
 label {
-  @apply mb-1 block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400;
+  @apply mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-[#929BAC];
 }
 
 .num-tabular {
   font-variant-numeric: tabular-nums;
 }
+
 

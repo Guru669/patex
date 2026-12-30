@@ -30,17 +30,17 @@ import { useTranslation } from '../context';
 export function Button({ children, variant = 'primary', className = '', ...props }) {
   const styles = {
     primary:
-      'bg-[#E67E35] text-white hover:bg-[#D16A22] active:scale-[0.99] border border-[#D16A22]/30',
+      'bg-[#FF7134] text-white hover:bg-[#E0581E] active:scale-[0.99] border border-[#FF7134]/30 shadow-sm font-semibold',
     navy:
-      'bg-[#0F172A] text-white hover:bg-[#1E293B] active:scale-[0.99] border border-[#0F172A]',
+      'bg-[#10141D] text-white hover:bg-[#171D28] active:scale-[0.99] border border-[#252D3A]',
     secondary:
-      'bg-slate-100/80 hover:bg-slate-200/80 text-slate-700 dark:bg-slate-800/60 dark:hover:bg-slate-700/60 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 active:scale-[0.99]',
+      'bg-slate-100/90 hover:bg-slate-200/90 text-slate-800 dark:bg-[#252D3A]/70 dark:hover:bg-[#252D3A] dark:text-[#F5F7FA] border border-slate-200 dark:border-[#252D3A] active:scale-[0.99]',
     danger:
       'bg-rose-500 text-white hover:bg-rose-600 active:scale-[0.99] border border-rose-600/30',
     ghost:
-      'text-[#E67E35] hover:bg-[#E67E35]/10 dark:text-[#F9AD78] dark:hover:bg-[#E67E35]/15 active:scale-[0.99]',
+      'text-[#FF7134] hover:bg-[#FF7134]/10 dark:text-[#FF965E] dark:hover:bg-[#FF7134]/15 active:scale-[0.99]',
     outline:
-      'border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+      'border border-slate-200 dark:border-[#252D3A] text-slate-700 dark:text-[#F5F7FA] hover:bg-slate-50 dark:hover:bg-[#171D28]'
   };
   return (
     <button
@@ -56,8 +56,8 @@ export function Card({ children, className = '', hover = false, onClick }) {
   return (
     <div
       onClick={onClick}
-      className={`rounded-xl border border-slate-200/70 bg-white p-4 transition-all duration-150 dark:border-slate-800/70 dark:bg-[#0F1626] ${
-        hover || onClick ? 'hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer' : ''
+      className={`rounded-xl border border-slate-200/80 bg-white p-4 shadow-saas-card transition-all duration-150 dark:border-[#252D3A] dark:bg-[#171D28] ${
+        hover || onClick ? 'hover:border-[#FF7134]/40 dark:hover:border-[#FF7134]/40 cursor-pointer' : ''
       } ${className}`}
     >
       {children}
@@ -70,25 +70,25 @@ export function PageHeader({ title, subtitle, actions, breadcrumbs }) {
     <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {breadcrumbs && (
-          <nav className="mb-1 flex items-center gap-1.5 text-[10px] font-medium text-slate-400">
+          <nav className="mb-1 flex items-center gap-1.5 text-[10px] font-medium text-slate-400 dark:text-[#929BAC]">
             {breadcrumbs.map((crumb, idx) => (
               <span key={idx} className="flex items-center gap-1.5">
-                {idx > 0 && <span className="text-slate-300 dark:text-slate-700">/</span>}
+                {idx > 0 && <span className="text-slate-300 dark:text-[#252D3A]">/</span>}
                 {crumb.link ? (
-                  <a href={crumb.link} className="hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
+                  <a href={crumb.link} className="hover:text-slate-700 dark:hover:text-[#F5F7FA] transition-colors">
                     {crumb.label}
                   </a>
                 ) : (
-                  <span className="text-slate-700 dark:text-slate-200 font-semibold">{crumb.label}</span>
+                  <span className="text-slate-700 dark:text-[#F5F7FA] font-semibold">{crumb.label}</span>
                 )}
               </span>
             ))}
           </nav>
         )}
-        <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-[#F5F7FA]">
           {title}
         </h1>
-        {subtitle && <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{subtitle}</p>}
+        {subtitle && <p className="mt-0.5 text-xs text-slate-500 dark:text-[#929BAC] leading-relaxed">{subtitle}</p>}
       </div>
       <div className="flex flex-wrap items-center gap-2">{actions}</div>
     </div>
@@ -97,19 +97,19 @@ export function PageHeader({ title, subtitle, actions, breadcrumbs }) {
 
 export function Badge({ children, tone = 'slate' }) {
   const tones = {
-    slate: 'bg-slate-100 text-slate-600 dark:bg-slate-800/80 dark:text-slate-300 border-slate-200/80 dark:border-slate-700/80',
-    orange: 'bg-amber-500/10 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400 border-amber-500/20',
-    navy: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700',
-    emerald: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 border-emerald-500/20',
-    teal: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 border-emerald-500/20',
-    amber: 'bg-amber-500/10 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400 border-amber-500/20',
-    green: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 border-emerald-500/20',
-    red: 'bg-rose-500/10 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400 border-rose-500/20',
-    cyan: 'bg-sky-500/10 text-sky-700 dark:bg-sky-500/15 dark:text-sky-400 border-sky-500/20',
-    purple: 'bg-purple-500/10 text-purple-700 dark:bg-purple-500/15 dark:text-purple-400 border-purple-500/20'
+    slate: 'bg-slate-100 text-slate-600 dark:bg-[#252D3A]/80 dark:text-[#929BAC] border-slate-200 dark:border-[#252D3A]',
+    orange: 'bg-[#FF7134]/10 text-[#FF7134] dark:bg-[#FF7134]/15 dark:text-[#FF965E] border-[#FF7134]/20',
+    navy: 'bg-slate-100 text-slate-800 dark:bg-[#252D3A] dark:text-[#F5F7FA] border-slate-200 dark:border-[#252D3A]',
+    emerald: 'bg-[#28C78A]/10 text-[#28C78A] dark:bg-[#28C78A]/15 dark:text-[#28C78A] border-[#28C78A]/20',
+    teal: 'bg-[#28C78A]/10 text-[#28C78A] dark:bg-[#28C78A]/15 dark:text-[#28C78A] border-[#28C78A]/20',
+    amber: 'bg-[#F5B942]/10 text-[#F5B942] dark:bg-[#F5B942]/15 dark:text-[#F5B942] border-[#F5B942]/20',
+    green: 'bg-[#28C78A]/10 text-[#28C78A] dark:bg-[#28C78A]/15 dark:text-[#28C78A] border-[#28C78A]/20',
+    red: 'bg-rose-500/10 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400 border-rose-500/20',
+    cyan: 'bg-sky-500/10 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400 border-sky-500/20',
+    purple: 'bg-purple-500/10 text-purple-600 dark:bg-purple-500/15 dark:text-purple-400 border-purple-500/20'
   };
   return (
-    <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider border ${tones[tone] || tones.slate}`}>
+    <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider border ${tones[tone] || tones.slate}`}>
       {children}
     </span>
   );
@@ -134,28 +134,28 @@ export function StatCard({
   badge
 }) {
   const toneClasses = {
-    orange: 'bg-amber-500/10 text-amber-600 border-amber-500/20 dark:bg-amber-500/15 dark:text-amber-400',
-    navy: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
-    emerald: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:bg-emerald-500/15 dark:text-emerald-400',
-    teal: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:bg-emerald-500/15 dark:text-emerald-400',
+    orange: 'bg-[#FF7134]/10 text-[#FF7134] border-[#FF7134]/20 dark:bg-[#FF7134]/15 dark:text-[#FF965E]',
+    navy: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-[#252D3A] dark:text-[#F5F7FA] dark:border-[#252D3A]',
+    emerald: 'bg-[#28C78A]/10 text-[#28C78A] border-[#28C78A]/20 dark:bg-[#28C78A]/15 dark:text-[#28C78A]',
+    teal: 'bg-[#28C78A]/10 text-[#28C78A] border-[#28C78A]/20 dark:bg-[#28C78A]/15 dark:text-[#28C78A]',
     blue: 'bg-sky-500/10 text-sky-600 border-sky-500/20 dark:bg-sky-500/15 dark:text-sky-400',
-    amber: 'bg-amber-500/10 text-amber-600 border-amber-500/20 dark:bg-amber-500/15 dark:text-amber-400',
+    amber: 'bg-[#F5B942]/10 text-[#F5B942] border-[#F5B942]/20 dark:bg-[#F5B942]/15 dark:text-[#F5B942]',
     rose: 'bg-rose-500/10 text-rose-600 border-rose-500/20 dark:bg-rose-500/15 dark:text-rose-400'
   };
 
   return (
     <div
       onClick={onClick}
-      className={`group relative flex flex-col justify-between rounded-xl border border-slate-200/70 bg-white p-4 transition-all duration-150 dark:border-slate-800/70 dark:bg-[#0F1626] ${
-        onClick ? 'cursor-pointer hover:border-slate-300 dark:hover:border-slate-700' : ''
+      className={`group relative flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-4 shadow-saas-card transition-all duration-150 dark:border-[#252D3A] dark:bg-[#171D28] ${
+        onClick ? 'cursor-pointer hover:border-[#FF7134]/40 dark:hover:border-[#FF7134]/40' : ''
       }`}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-[#929BAC]">
           {title}
         </span>
         {badge && (
-          <span className="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[9px] font-bold text-slate-600 dark:text-slate-300">
+          <span className="rounded bg-slate-100 dark:bg-[#252D3A] px-1.5 py-0.5 text-[9px] font-bold text-slate-600 dark:text-[#F5F7FA]">
             {badge}
           </span>
         )}
@@ -167,17 +167,17 @@ export function StatCard({
       </div>
 
       <div className="my-2">
-        <div className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white num-tabular">
+        <div className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F5F7FA] num-tabular">
           {value}
         </div>
-        {subvalue && <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">{subvalue}</p>}
+        {subvalue && <p className="text-[11px] font-medium text-slate-500 dark:text-[#929BAC] mt-0.5">{subvalue}</p>}
       </div>
 
       {trendLabel && (
-        <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 border-t border-slate-100 dark:border-slate-800 pt-2 mt-1">
-          {trend === 'up' && <TrendingUp size={13} className="text-emerald-600" />}
-          {trend === 'down' && <TrendingDown size={13} className="text-rose-600" />}
-          {trend === 'alert' && <AlertTriangle size={13} className="text-[#E67E35]" />}
+        <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-[#929BAC] border-t border-slate-100 dark:border-[#252D3A] pt-2 mt-1">
+          {trend === 'up' && <TrendingUp size={13} className="text-[#28C78A]" />}
+          {trend === 'down' && <TrendingDown size={13} className="text-rose-500" />}
+          {trend === 'alert' && <AlertTriangle size={13} className="text-[#FF7134]" />}
           <span>{trendLabel}</span>
         </div>
       )}

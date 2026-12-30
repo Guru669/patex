@@ -141,8 +141,8 @@ export default function Insights() {
               onClick={() => setSeverityFilter(s)}
               className={`rounded-lg px-3 py-1 text-xs font-bold capitalize transition-all ${
                 severityFilter === s
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  ? 'bg-[#FF7134] text-white shadow-sm'
+                  : 'bg-slate-100 dark:bg-[#10141D] text-slate-600 dark:text-[#929BAC] hover:bg-slate-200 dark:hover:bg-[#252D3A]'
               }`}
             >
               {s}
@@ -169,13 +169,13 @@ export default function Insights() {
       {/* Insights Stream */}
       {loading ? (
         <div className="py-20 text-center text-slate-400">
-          <div className="inline-block h-8 w-8 animate-spin rounded-full border-2 border-teal-500 border-t-transparent" />
+          <div className="inline-block h-8 w-8 animate-spin rounded-full border-2 border-[#FF7134] border-t-transparent" />
           <p className="mt-3 text-xs font-semibold">Running multi-dimensional audit algorithms…</p>
         </div>
       ) : filteredInsights.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-800 p-12 text-center text-slate-400">
-          <CheckCircle2 size={32} className="mx-auto text-emerald-500 mb-2" />
-          <p className="text-sm font-bold text-slate-700 dark:text-slate-200">No matching issues identified</p>
+        <div className="rounded-xl border border-dashed border-slate-300 dark:border-[#252D3A] p-12 text-center text-slate-400">
+          <CheckCircle2 size={32} className="mx-auto text-[#28C78A] mb-2" />
+          <p className="text-sm font-bold text-slate-700 dark:text-[#F5F7FA]">No matching issues identified</p>
           <p className="text-xs text-slate-400 mt-1">All monitored business metrics are currently operating within nominal parameters.</p>
         </div>
       ) : (
@@ -190,25 +190,25 @@ export default function Insights() {
                 iconColor: 'text-rose-500'
               },
               warning: {
-                border: 'border-amber-500/30 dark:border-amber-500/30',
-                badge: 'bg-amber-500/15 text-amber-500 border-amber-500/25',
-                bg: 'bg-gradient-to-r from-amber-500/[0.04] to-transparent',
+                border: 'border-[#F5B942]/30 dark:border-[#F5B942]/30',
+                badge: 'bg-[#F5B942]/15 text-[#F5B942] border-[#F5B942]/25',
+                bg: 'bg-gradient-to-r from-[#F5B942]/[0.04] to-transparent',
                 icon: AlertTriangle,
-                iconColor: 'text-amber-500'
+                iconColor: 'text-[#F5B942]'
               },
               opportunity: {
-                border: 'border-emerald-500/30 dark:border-emerald-500/30',
-                badge: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/25',
-                bg: 'bg-gradient-to-r from-emerald-500/[0.04] to-transparent',
+                border: 'border-[#28C78A]/30 dark:border-[#28C78A]/30',
+                badge: 'bg-[#28C78A]/15 text-[#28C78A] border-[#28C78A]/25',
+                bg: 'bg-gradient-to-r from-[#28C78A]/[0.04] to-transparent',
                 icon: TrendingUp,
-                iconColor: 'text-emerald-500'
+                iconColor: 'text-[#28C78A]'
               },
               info: {
-                border: 'border-emerald-500/30 dark:border-emerald-500/30',
-                badge: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/25',
-                bg: 'bg-gradient-to-r from-emerald-500/[0.04] to-transparent',
+                border: 'border-[#FF7134]/30 dark:border-[#FF7134]/30',
+                badge: 'bg-[#FF7134]/15 text-[#FF7134] border-[#FF7134]/25',
+                bg: 'bg-gradient-to-r from-[#FF7134]/[0.04] to-transparent',
                 icon: Info,
-                iconColor: 'text-emerald-500'
+                iconColor: 'text-[#FF7134]'
               }
             };
 

@@ -294,13 +294,13 @@ export default function DispatchPage() {
       >
         {shareDispatch && (
           <div className="space-y-4 text-xs">
-            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 flex items-start gap-2.5">
-              <MessageSquare size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+            <div className="rounded-lg border border-[#28C78A]/30 bg-[#28C78A]/10 p-3 flex items-start gap-2.5">
+              <MessageSquare size={18} className="text-[#28C78A] shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-emerald-900 dark:text-emerald-200">
+                <p className="font-bold text-[#28C78A]">
                   Notify Client Enterprise via WhatsApp / SMS
                 </p>
-                <p className="text-[11px] text-emerald-800/80 dark:text-emerald-300/80 mt-0.5">
+                <p className="text-[11px] text-[#28C78A]/80 mt-0.5">
                   Pre-fills a professional dispatch notification with goods quantity, transport details, and direct challan access link.
                 </p>
               </div>

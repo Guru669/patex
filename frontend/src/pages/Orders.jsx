@@ -233,7 +233,7 @@ export default function Orders() {
                       <Badge tone={statusTone(o.status)}>{o.status}</Badge>
                     </td>
                     <td className="px-4 py-3 text-xs font-mono">
-                      <span className={pendingPcs > 0 ? 'text-amber-500 font-bold' : 'text-emerald-500 font-bold'}>
+                      <span className={pendingPcs > 0 ? 'text-[#F5B942] font-bold' : 'text-[#28C78A] font-bold'}>
                         Pending: {pendingDoz} dozens
                       </span>
                       <span className="block text-[10px] text-slate-400">({dispatchedPcs} pcs dispatched)</span>

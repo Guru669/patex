@@ -11,44 +11,59 @@ export default {
         tamil: ['"Noto Sans Tamil"', '"Plus Jakarta Sans"', 'sans-serif']
       },
       colors: {
+        saas: {
+          bg: '#0B0E14',
+          sidebar: '#10141D',
+          card: '#171D28',
+          primary: '#FF7134',
+          secondary: '#FF965E',
+          text: '#F5F7FA',
+          muted: '#929BAC',
+          success: '#28C78A',
+          warning: '#F5B942',
+          border: '#252D3A'
+        },
         navy: {
-          950: '#0E1826',
-          900: '#142235',
-          800: '#1B2D45',
-          700: '#243B59',
+          950: '#0B0E14',
+          900: '#10141D',
+          800: '#171D28',
+          700: '#252D3A',
           600: '#334E73'
         },
         accent: {
           50: '#FFF5EE',
           100: '#FFE8D6',
           200: '#FDCEAC',
-          300: '#F9AD78',
-          400: '#F19252',
-          500: '#E67E35',
-          600: '#D16A22',
-          700: '#AE5317',
-          800: '#8B4214',
-          900: '#713714'
+          300: '#FF965E',
+          400: '#FF8147',
+          500: '#FF7134',
+          600: '#E0581E',
+          700: '#B84010',
+          800: '#8B2E09',
+          900: '#6B2204'
         },
-        canvas: '#F7F8FA',
+        canvas: '#0B0E14',
         erp: {
-          bg: '#F7F8FA',
-          sidebar: '#142235',
-          sidebarHover: '#1B2D45',
-          sidebarActive: '#213652',
-          sidebarBorder: '#223650',
-          orange: '#E67E35',
-          orangeDark: '#D16A22',
-          navy: '#142235',
-          charcoal: '#1E293B'
+          bg: '#0B0E14',
+          sidebar: '#10141D',
+          sidebarHover: '#171D28',
+          sidebarActive: '#252D3A',
+          sidebarBorder: '#252D3A',
+          orange: '#FF7134',
+          orangeDark: '#E0581E',
+          navy: '#10141D',
+          charcoal: '#171D28'
         }
       },
       boxShadow: {
-        'erp-card': '0 1px 2px 0 rgba(15, 23, 42, 0.05), 0 1px 1px -1px rgba(15, 23, 42, 0.03)',
-        'erp-elevated': '0 4px 12px -2px rgba(20, 34, 53, 0.08), 0 2px 4px -2px rgba(20, 34, 53, 0.04)',
-        'orange-focus': '0 0 0 3px rgba(230, 126, 53, 0.2)'
+        'saas-card': '0 1px 3px 0 rgba(0, 0, 0, 0.2), 0 1px 2px -1px rgba(0, 0, 0, 0.1)',
+        'saas-glow': '0 0 15px -3px rgba(255, 113, 52, 0.25)',
+        'erp-card': '0 1px 2px 0 rgba(0, 0, 0, 0.2)',
+        'erp-elevated': '0 4px 12px -2px rgba(0, 0, 0, 0.3)',
+        'orange-focus': '0 0 0 3px rgba(255, 113, 52, 0.25)'
       }
     }
   },
   plugins: []
 };
+
