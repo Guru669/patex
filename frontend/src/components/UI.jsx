@@ -30,21 +30,21 @@ import { useTranslation } from '../context';
 export function Button({ children, variant = 'primary', className = '', ...props }) {
   const styles = {
     primary:
-      'bg-[#E67E35] text-white shadow-sm hover:bg-[#D16A22] active:scale-[0.98] border border-[#D16A22]',
+      'bg-[#E67E35] text-white hover:bg-[#D16A22] active:scale-[0.99] border border-[#D16A22]/30',
     navy:
-      'bg-[#142235] text-white shadow-sm hover:bg-[#1B2D45] active:scale-[0.98] border border-[#142235]',
+      'bg-[#0F172A] text-white hover:bg-[#1E293B] active:scale-[0.99] border border-[#0F172A]',
     secondary:
-      'bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 active:scale-[0.98]',
+      'bg-slate-100/80 hover:bg-slate-200/80 text-slate-700 dark:bg-slate-800/60 dark:hover:bg-slate-700/60 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700/60 active:scale-[0.99]',
     danger:
-      'bg-rose-600 text-white shadow-sm hover:bg-rose-700 active:scale-[0.98] border border-rose-700',
+      'bg-rose-500 text-white hover:bg-rose-600 active:scale-[0.99] border border-rose-600/30',
     ghost:
-      'text-[#C25711] hover:bg-[#FFF5EE] hover:text-[#9A420C] dark:text-[#F9AD78] dark:hover:bg-[#E67E35]/15 active:scale-[0.98]',
+      'text-[#E67E35] hover:bg-[#E67E35]/10 dark:text-[#F9AD78] dark:hover:bg-[#E67E35]/15 active:scale-[0.99]',
     outline:
-      'border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+      'border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/40'
   };
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-150 disabled:pointer-events-none disabled:opacity-50 ${styles[variant] || styles.primary} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-150 disabled:pointer-events-none disabled:opacity-50 ${styles[variant] || styles.primary} ${className}`}
       {...props}
     >
       {children}
@@ -56,8 +56,8 @@ export function Card({ children, className = '', hover = false, onClick }) {
   return (
     <div
       onClick={onClick}
-      className={`rounded-xl border border-slate-200/90 bg-white p-5 shadow-erp-card transition-all duration-200 dark:border-slate-800 dark:bg-[#111C2D] ${
-        hover || onClick ? 'hover:shadow-md hover:border-[#E67E35]/50 dark:hover:border-[#E67E35]/50 cursor-pointer' : ''
+      className={`rounded-xl border border-slate-200/70 bg-white p-4 transition-all duration-150 dark:border-slate-800/70 dark:bg-[#0F1626] ${
+        hover || onClick ? 'hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer' : ''
       } ${className}`}
     >
       {children}
@@ -67,15 +67,15 @@ export function Card({ children, className = '', hover = false, onClick }) {
 
 export function PageHeader({ title, subtitle, actions, breadcrumbs }) {
   return (
-    <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
       <div>
         {breadcrumbs && (
-          <nav className="mb-1 flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          <nav className="mb-1 flex items-center gap-1.5 text-[10px] font-medium text-slate-400">
             {breadcrumbs.map((crumb, idx) => (
               <span key={idx} className="flex items-center gap-1.5">
-                {idx > 0 && <span className="text-slate-400">/</span>}
+                {idx > 0 && <span className="text-slate-300 dark:text-slate-700">/</span>}
                 {crumb.link ? (
-                  <a href={crumb.link} className="hover:text-[#E67E35] transition-colors">
+                  <a href={crumb.link} className="hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
                     {crumb.label}
                   </a>
                 ) : (
@@ -85,7 +85,7 @@ export function PageHeader({ title, subtitle, actions, breadcrumbs }) {
             ))}
           </nav>
         )}
-        <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
           {title}
         </h1>
         {subtitle && <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{subtitle}</p>}
@@ -97,19 +97,19 @@ export function PageHeader({ title, subtitle, actions, breadcrumbs }) {
 
 export function Badge({ children, tone = 'slate' }) {
   const tones = {
-    slate: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700',
-    orange: 'bg-[#FFF3EA] text-[#C25711] dark:bg-[#E67E35]/15 dark:text-[#F9AD78] border-[#FDCEAC] dark:border-[#E67E35]/30',
-    navy: 'bg-[#EEF2F7] text-[#142235] dark:bg-[#1B2D45] dark:text-slate-200 border-[#CBD5E1] dark:border-[#243B59]',
-    emerald: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60',
-    teal: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60',
-    amber: 'bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 border-amber-200 dark:border-amber-800/60',
-    green: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60',
-    red: 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300 border-rose-200 dark:border-rose-800/60',
-    cyan: 'bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300 border-sky-200 dark:border-sky-800/60',
-    purple: 'bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300 border-purple-200 dark:border-purple-800/60'
+    slate: 'bg-slate-100 text-slate-600 dark:bg-slate-800/80 dark:text-slate-300 border-slate-200/80 dark:border-slate-700/80',
+    orange: 'bg-amber-500/10 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400 border-amber-500/20',
+    navy: 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700',
+    emerald: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 border-emerald-500/20',
+    teal: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 border-emerald-500/20',
+    amber: 'bg-amber-500/10 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400 border-amber-500/20',
+    green: 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 border-emerald-500/20',
+    red: 'bg-rose-500/10 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400 border-rose-500/20',
+    cyan: 'bg-sky-500/10 text-sky-700 dark:bg-sky-500/15 dark:text-sky-400 border-sky-500/20',
+    purple: 'bg-purple-500/10 text-purple-700 dark:bg-purple-500/15 dark:text-purple-400 border-purple-500/20'
   };
   return (
-    <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border ${tones[tone] || tones.slate}`}>
+    <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider border ${tones[tone] || tones.slate}`}>
       {children}
     </span>
   );
@@ -134,20 +134,20 @@ export function StatCard({
   badge
 }) {
   const toneClasses = {
-    orange: 'bg-[#FFF3EA] text-[#E67E35] border-[#FDCEAC] dark:bg-[#E67E35]/15 dark:border-[#E67E35]/30',
-    navy: 'bg-[#EEF2F7] text-[#142235] border-[#CBD5E1] dark:bg-[#1B2D45] dark:text-slate-200 dark:border-[#243B59]',
-    emerald: 'bg-emerald-50 text-emerald-600 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-400',
-    teal: 'bg-emerald-50 text-emerald-600 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-400',
-    blue: 'bg-sky-50 text-sky-600 border-sky-200 dark:bg-sky-950/50 dark:text-sky-400',
-    amber: 'bg-amber-50 text-amber-600 border-amber-200 dark:bg-amber-950/50 dark:text-amber-400',
-    rose: 'bg-rose-50 text-rose-600 border-rose-200 dark:bg-rose-950/50 dark:text-rose-400'
+    orange: 'bg-amber-500/10 text-amber-600 border-amber-500/20 dark:bg-amber-500/15 dark:text-amber-400',
+    navy: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+    emerald: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:bg-emerald-500/15 dark:text-emerald-400',
+    teal: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:bg-emerald-500/15 dark:text-emerald-400',
+    blue: 'bg-sky-500/10 text-sky-600 border-sky-500/20 dark:bg-sky-500/15 dark:text-sky-400',
+    amber: 'bg-amber-500/10 text-amber-600 border-amber-500/20 dark:bg-amber-500/15 dark:text-amber-400',
+    rose: 'bg-rose-500/10 text-rose-600 border-rose-500/20 dark:bg-rose-500/15 dark:text-rose-400'
   };
 
   return (
     <div
       onClick={onClick}
-      className={`group relative flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-4 shadow-erp-card transition-all duration-200 dark:border-slate-800 dark:bg-[#111C2D] ${
-        onClick ? 'cursor-pointer hover:border-[#E67E35]/50 hover:shadow-md' : ''
+      className={`group relative flex flex-col justify-between rounded-xl border border-slate-200/70 bg-white p-4 transition-all duration-150 dark:border-slate-800/70 dark:bg-[#0F1626] ${
+        onClick ? 'cursor-pointer hover:border-slate-300 dark:hover:border-slate-700' : ''
       }`}
     >
       <div className="flex items-start justify-between gap-2">

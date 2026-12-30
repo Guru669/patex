@@ -209,43 +209,40 @@ export default function Layout() {
   const currentTitle = routeTitles[location.pathname] || 'PATEX Commercial ERP';
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#060912] text-slate-800 dark:text-slate-100 flex antialiased selection:bg-teal-500 selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#090D16] text-slate-800 dark:text-slate-100 flex antialiased selection:bg-[#E67E35] selection:text-white">
       {/* Global Search Modal */}
       <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
 
       {/* Mobile Backdrop */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
-      {/* Sidebar - Deep midnight navy with refined emerald active states */}
+      {/* Sidebar - Sleek Minimalist Dark Palette */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#080c18] border-r border-[#1a243b] text-slate-300 transition-all duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-[#070A12] border-r border-slate-800/60 text-slate-300 transition-all duration-300 lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
-        } ${collapsed ? 'w-[78px]' : 'w-[270px]'}`}
+        } ${collapsed ? 'w-[74px]' : 'w-[250px]'}`}
       >
         {/* Brand Header */}
-        <div className="flex items-center justify-between px-4 py-4 border-b border-[#1a243b]">
+        <div className="flex items-center justify-between px-4 py-3.5 border-b border-slate-800/60">
           <Link to="/dashboard" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 via-emerald-500 to-green-400 text-white shadow-emerald-glow">
-              <Scissors size={18} className="rotate-45" />
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E67E35] text-white">
+              <Scissors size={16} className="rotate-45" />
             </div>
             {!collapsed && (
               <div>
                 <div className="flex items-center gap-1.5 leading-none">
-                  <span className="font-display text-lg font-black text-white tracking-tight">
+                  <span className="text-base font-bold text-white tracking-tight">
                     PATEX
                   </span>
-                  <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-extrabold tracking-wider text-emerald-400 border border-emerald-500/30">
+                  <span className="rounded bg-slate-800 px-1 py-0.5 text-[9px] font-semibold tracking-wider text-slate-300 border border-slate-700/60">
                     ERP
                   </span>
                 </div>
-                <p className="text-[9px] font-bold tracking-wider text-slate-400 mt-0.5">
-                  Manage Smarter. Grow Stronger.
-                </p>
               </div>
             )}
           </Link>
@@ -253,7 +250,7 @@ export default function Layout() {
             onClick={() => setMobileOpen(false)}
             className="text-slate-400 hover:text-white lg:hidden"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
@@ -262,13 +259,13 @@ export default function Layout() {
           <div className="px-3 pt-3">
             <button
               onClick={() => setSearchOpen(true)}
-              className="flex w-full items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#0c1324] px-3 py-2 text-xs font-semibold text-slate-400 hover:border-emerald-500/40 hover:text-white transition-all shadow-inner"
+              className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-800/80 bg-[#0B101D] px-2.5 py-1.5 text-xs text-slate-400 hover:border-slate-700 hover:text-white transition-all"
             >
               <div className="flex items-center gap-2">
-                <Search size={14} className="text-emerald-400" />
-                <span>Search records…</span>
+                <Search size={13} className="text-slate-400" />
+                <span className="text-xs">Search records…</span>
               </div>
-              <kbd className="rounded bg-[#16213b] px-1.5 py-0.5 text-[10px] font-mono text-slate-300 border border-slate-700/60">
+              <kbd className="rounded bg-slate-800/80 px-1.5 py-0.5 text-[9px] font-mono text-slate-400 border border-slate-700/60">
                 Ctrl+K
               </kbd>
             </button>
@@ -276,7 +273,7 @@ export default function Layout() {
         )}
 
         {/* Navigation Accordion Groups */}
-        <div className="flex-1 overflow-y-auto px-2 py-3 space-y-4">
+        <div className="flex-1 overflow-y-auto px-2 py-3 space-y-3">
           {navGroups.map((group) => {
             const isOpen = expanded[group.id] !== false;
             return (
@@ -285,10 +282,10 @@ export default function Layout() {
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.id)}
-                    className="flex w-full items-center justify-between px-2.5 py-1 text-[10px] font-bold tracking-widest uppercase text-slate-400 hover:text-slate-200 transition-colors"
+                    className="flex w-full items-center justify-between px-2 py-1 text-[9px] font-semibold tracking-widest uppercase text-slate-500 hover:text-slate-300 transition-colors"
                   >
                     <span className="truncate">{group.title}</span>
-                    {isOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                    {isOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
                   </button>
                 )}
 
@@ -308,21 +305,21 @@ export default function Layout() {
                           title={collapsed ? item.label : undefined}
                           className={
                             isActive
-                              ? 'flex items-center justify-between gap-2.5 rounded-xl border border-emerald-500/40 bg-[#0c2a20] px-3 py-2 text-xs font-bold text-white shadow-erp-active transition-all'
-                              : 'flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-slate-400 hover:bg-[#0d221b] hover:text-slate-200 transition-colors'
+                              ? 'flex items-center justify-between gap-2 rounded-lg bg-slate-800/90 border border-slate-700/60 px-2.5 py-1.5 text-xs font-semibold text-white transition-all'
+                              : 'flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-400 hover:bg-slate-800/40 hover:text-slate-200 transition-colors'
                           }
                         >
                           <div className="flex items-center gap-2.5 truncate">
                             <item.icon
-                              size={16}
-                              className={isActive ? 'text-emerald-400 shrink-0' : 'text-slate-400 shrink-0'}
+                              size={15}
+                              className={isActive ? 'text-[#E67E35] shrink-0' : 'text-slate-400 shrink-0'}
                             />
                             {!collapsed && <span className="truncate">{item.label}</span>}
                           </div>
                           {!collapsed && item.badge && (
                             <span
-                              className={`rounded px-1.5 py-0.2 text-[9px] font-bold ${
-                                item.badgeColor || (isActive ? 'bg-emerald-600 text-white' : 'bg-[#18233c] text-slate-300')
+                              className={`rounded px-1.5 py-0.2 text-[9px] font-semibold ${
+                                item.badgeColor || (isActive ? 'bg-[#E67E35] text-white' : 'bg-slate-800 text-slate-400')
                               }`}
                             >
                               {item.badge}
@@ -370,24 +367,24 @@ export default function Layout() {
               </button>
             </div>
             {!collapsed && (
-              <span className="text-[10px] text-slate-400 font-mono">v2.4 Enterprise</span>
+              <span className="text-[9px] text-slate-500 font-mono">v2.4</span>
             )}
           </div>
         </div>
 
         {/* Business Owner Profile Footer */}
-        <div className="border-t border-[#1a243b] p-3 bg-[#080c18]">
+        <div className="border-t border-slate-800/60 p-3 bg-[#070A12]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-emerald-600/20 text-emerald-300 font-bold text-xs border border-emerald-500/30">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-slate-200 font-semibold text-xs border border-slate-700/60">
                 {owner?.name ? owner.name.charAt(0).toUpperCase() : 'G'}
               </div>
               {!collapsed && (
                 <div className="leading-tight">
-                  <p className="text-xs font-bold text-white truncate max-w-[130px]">
+                  <p className="text-xs font-semibold text-white truncate max-w-[120px]">
                     {owner?.name || 'Guru'}
                   </p>
-                  <p className="text-[10px] text-emerald-400/80 font-medium">Business Owner</p>
+                  <p className="text-[9px] text-slate-400 font-medium">Business Owner</p>
                 </div>
               )}
             </div>
@@ -399,7 +396,7 @@ export default function Layout() {
               title="Sign Out"
               className="text-slate-400 hover:text-rose-400 transition-colors p-1"
             >
-              <LogOut size={15} />
+              <LogOut size={14} />
             </button>
           </div>
         </div>
@@ -408,26 +405,26 @@ export default function Layout() {
       {/* Main Content Area */}
       <div
         className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ${
-          collapsed ? 'lg:pl-[78px]' : 'lg:pl-[270px]'
+          collapsed ? 'lg:pl-[74px]' : 'lg:pl-[250px]'
         }`}
       >
         {/* Top Minimal Navigation Bar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/90 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-slate-800/90 dark:bg-[#060912]/90 sm:px-6">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/60 bg-white/80 px-4 py-2.5 backdrop-blur-md dark:border-slate-800/60 dark:bg-[#090D16]/80 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileOpen(true)}
               className="p-1 rounded text-slate-600 dark:text-slate-300 lg:hidden"
             >
-              <Menu size={20} />
+              <Menu size={18} />
             </button>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">
+                <h1 className="text-sm font-semibold text-slate-900 dark:text-white tracking-tight">
                   {currentTitle}
                 </h1>
-                <span className="hidden sm:inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                  <ShieldCheck size={11} />
-                  Enterprise Operational
+                <span className="hidden sm:inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[9px] font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <ShieldCheck size={10} />
+                  Operational
                 </span>
               </div>
             </div>

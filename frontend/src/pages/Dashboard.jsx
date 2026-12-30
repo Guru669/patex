@@ -75,18 +75,18 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Top Welcome & Business Period Filter Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#0f172a]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-200/70 bg-white p-3.5 dark:border-slate-800/70 dark:bg-[#0F1626]">
         <div>
           <div className="flex items-center gap-2">
-            <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <h2 className="font-display text-lg font-black tracking-tight text-slate-900 dark:text-white">
-              {t('dash_title', 'Executive Wholesale & Production Operations')}
+            <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
+            <h2 className="text-base font-semibold tracking-tight text-slate-900 dark:text-white">
+              {t('dash_title', 'Executive Operations')}
             </h2>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            {t('dash_subtitle', 'Real-time physical inventory, order pipeline commitments, and commercial cash ledger.')}
+          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            {t('dash_subtitle', 'Real-time physical inventory, order pipeline, and financial ledgers.')}
           </p>
         </div>
 
